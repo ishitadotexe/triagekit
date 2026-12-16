@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export GH_PAGER=cat
 cd "$(dirname "$0")"
 command -v gh >/dev/null || { echo 'Install GitHub CLI first. On macOS with Homebrew, run brew install gh'; exit 1; }
 gh auth status --hostname github.com >/dev/null 2>&1 || gh auth login --hostname github.com --web --git-protocol https
@@ -17,7 +18,10 @@ case "$(git remote get-url --push origin)" in
   *) echo "Unexpected remote. Check git remote -v."; exit 1 ;;
 esac
 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin main
-if ! gh api "repos/$repo/pages" --jq .html_url 2>/dev/null; then
+if url=$(gh api "repos/$repo/pages" --jq .html_url 2>/dev/null); then
+  echo "$url"
+else
+  echo "Enabling GitHub Pages from main/docs..."
   gh api --method POST "repos/$repo/pages" -f 'source[branch]=main' -f 'source[path]=/docs' --jq .html_url
 fi
 echo "Check deployment in https://github.com/$repo/actions"
