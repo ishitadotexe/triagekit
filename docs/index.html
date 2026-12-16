@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TriageKit • Issue classifier</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><i>≋</i> TriageKit</strong><button id="about">How it works ↗</button></nav></header>
+<main>
+<div class="eyebrow"><span>●</span> LOCAL MODEL &nbsp; / &nbsp; MULTINOMIAL NAIVE BAYES</div>
+<h1>Where does this issue belong?</h1>
+<p>Paste a GitHub issue to predict its label and see which words influenced the result.</p>
+<div class="grid">
+<section>
+<div class="row"><label for="issue">Issue text</label><button id="clear">Clear</button></div>
+<textarea maxlength="2000" id="issue" placeholder="Enter a title or description…">App crashes when uploading large files</textarea>
+<div class="row"><small id="count"></small><small>⌘ / Ctrl + Enter</small></div>
+<button class="primary" id="run">Classify issue <b>→</b></button>
+<h3>Try an example</h3>
+<div id="samples"></div>
+</section>
+<section id="result" aria-live="polite"></section>
+</div>
+<footer><div><b id="size"></b> training examples · <span id="saved"></span> stored locally</div><button id="reset">Reset training</button></footer>
+<p id="status" role="status"></p>
+</main>
+<dialog><h2>Inside the model</h2>
+<p>Each label starts with equal odds. The classifier learns word frequencies from 72 hand-written English issues plus your examples. It combines those frequencies to rank four labels.</p>
+<p>The bars show relative model scores. Strong words favor the top label over the runner-up. Repetition can inflate scores, and the model misses context, so review each suggestion.</p>
+<p>Saved examples stay in local storage on this origin. Other pages on the same origin may read them. Avoid sensitive text. Reset training removes all your examples.</p>
+<button class="primary" id="close">Got it</button></dialog>
+<script type="module" src="app.js"></script>
+</html>
