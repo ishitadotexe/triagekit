@@ -1,0 +1,1 @@
+{"name":"triagekit","private":true,"type":"module","scripts":{"test":"node --test","evaluate":"node evaluate.js"}}
